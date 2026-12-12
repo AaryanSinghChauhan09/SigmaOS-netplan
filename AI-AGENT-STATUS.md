@@ -8,17 +8,17 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-netplan
 - **Description:** Declarative network configuration for SigmaOS — YAML netplan-compatible network setup
-- **Implementation:** Rust crate — 2 source file(s), ~450 LOC
-- **Language:** rust · **Maturity:** beta
-- **Tests:** `tests/` present · **CI workflows:** 0
-- **Last commit:** initial implementation (2026-12-11)
+- **Implementation:** Rust crate — 2 source file(s), ~1311 LOC
+- **Language:** rust · **Maturity:** Implemented
+- **Tests:** no `tests/` dir · **CI workflows:** 1
+- **Last commit:** ci: add SHA-pinned Rust CI workflow (2026-12-12)
 - **Working tree:** clean
 
 ## Connection status
 
 - **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-netplan.git
 - **Unpushed commits:** 0
-- **Registry:** declared in COMPONENT.toml
+- **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** netplan, sigmaos-netplan
 - **Depends on:** —
