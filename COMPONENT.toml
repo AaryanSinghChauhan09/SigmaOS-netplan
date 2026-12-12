@@ -1,0 +1,16 @@
+[component]
+name = "SigmaOS-netplan"
+tier = 2
+stability = "beta"
+language = "rust"
+description = "Declarative network configuration for SigmaOS — YAML netplan-compatible network setup"
+upstream = []
+
+[contract]
+provides = ["netplan", "sigmaos-netplan"]
+depends_on = []
+
+[maturity]
+status = "Implemented"
+test_evidence = "cargo test"
+next_milestone = "systemd-networkd backend + NetworkManager renderer"
