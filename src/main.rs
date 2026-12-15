@@ -25,28 +25,16 @@ struct Cli {
     debug: bool,
 }
 
+const USAGE: &str = "usage: netplan <command> [args] [options]";
+
 fn usage() -> ! {
-    eprintln!("usage: netplan <command> [args] [options]");
-    eprintln!();
-    eprintln!("commands:");
-    eprintln!("  generate                 Generate backend config from YAML");
-    eprintln!("  apply                    Generate and apply backend config");
-    eprintln!("  try [--timeout SECS]     Apply, then revert unless confirmed");
-    eprintln!("                           (press Enter within timeout to keep)");
-    eprintln!("  get [<iface>]            Show merged network configuration");
-    eprintln!("  set <sec>.<iface>.<key> <value>");
-    eprintln!("                           Set a scalar in 90-sigmaos-set.yaml");
-    eprintln!("                           (e.g. ethernets.eth0.dhcp4 true)");
-    eprintln!();
-    eprintln!("options:");
-    eprintln!("  -c, --config-dir DIR     Netplan YAML directory");
-    eprintln!("                           (env SIGMAOS_NETPLAN_DIR, default {DEFAULT_CONFIG_DIR})");
-    eprintln!(
-        "  --timeout SECS           `try` confirmation window (default {DEFAULT_TRY_TIMEOUT_SECS})"
-    );
-    eprintln!("  -d, --debug              Print progress to stderr");
-    eprintln!("  -h, --help               Show this help");
+    eprintln!("{USAGE}");
     std::process::exit(2);
+}
+
+fn help() -> ! {
+    println!("{USAGE}");
+    std::process::exit(0);
 }
 
 fn parse_args() -> Cli {
@@ -60,7 +48,7 @@ fn parse_args() -> Cli {
 
     while let Some(arg) = it.next() {
         match arg.as_str() {
-            "-h" | "--help" | "help" => usage(),
+            "-h" | "--help" | "help" => help(),
             "-d" | "--debug" => debug = true,
             "-c" | "--config-dir" => {
                 config_dir = PathBuf::from(it.next().unwrap_or_else(|| usage()))
