@@ -33,3 +33,7 @@ cargo fmt --check
 - CLI: `netplan generate`, `netplan apply`, `netplan try`, `netplan get`,
   `netplan set`, `netplan --debug`.
 - Logging: all operations logged to `/var/log/sigmaos/netplan.log`.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-netplan-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
