@@ -1,6 +1,6 @@
 ---
 name: sigmaos-netplan-maintenance
-description: Maintain SigmaOS-netplan (system): Declarative network configuration for SigmaOS — YAML netplan-compatible network setup
+description: "Maintain SigmaOS-netplan (system): Declarative network configuration for SigmaOS — YAML netplan-compatible network setup"
 ---
 
 # SigmaOS-netplan Maintenance & Parity Skill
