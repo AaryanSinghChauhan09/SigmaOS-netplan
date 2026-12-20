@@ -1,45 +1,58 @@
 # SigmaOS-netplan
 
-Declarative network configuration for SigmaOS — YAML netplan-compatible network setup.
+`netplan`-compatible declarative network configuration for SigmaOS —
+parses YAML network config, validates topology, renders backend
+configs, and applies atomically.
 
-## Overview
+- **Category:** System
+- **Language:** Rust
+- **Provides:** `netplan`
 
-`SigmaOS-netplan` is a SigmaOS component repository. It provides a
-`netplan`-compatible declarative network configuration parser and applier:
-reads YAML network config, validates topology, generates renderer-specific
-backend config, and applies atomically.
+## Model
 
-It follows the fleet-wide engineering principles: single responsibility,
-fail-fast errors, secure defaults, AAA-tested code, and SigmaOS identity only.
+`NetworkConfig` (serde_yaml) covers `ethernets`, `wifis` (with
+`access-points`), `bridges`, `bonds`, and `vlans` sections; per-device
+fields include `addresses`, `gateway4`/`routes`, `nameservers`,
+`dhcp4`/`dhcp6`, `optional`, and `metric`. `Renderer` selects the
+backend output (`networkd` → systemd-networkd `.network` files,
+`NetworkManager` → keyfile). `NetworkManager` loads `*.yaml`/`*.yml`
+from the config dir (`/etc/netplan` by default, `-c`/`--config-dir`
+override), validates (duplicate interfaces, malformed CIDRs,
+unreachable gateways rejected before anything is written), then
+generates or applies.
 
-## Build
+`apply` stages writes then commits; `try` snapshots state
+(`StateBackup`), applies, and reverts automatically unless Enter is
+pressed within `--timeout` seconds (default 120). `set` edits
+`90-sigmaos-set.yaml` via dotted keys (`ethernets.eth0.dhcp4  yes`).
+Operations log to `/var/log/sigmaos/netplan.log`; `-d`/`--debug` traces
+to stderr.
+
+## CLI
+
+```
+netplan generate                     # render backend configs
+netplan apply                        # apply now
+netplan try [--timeout SECS]         # apply with auto-revert
+netplan get [section[.iface[.key]]]  # dump effective config
+netplan set <section>.<iface>.<key> <value>
+netplan -c <dir> -d <command>        # config dir / debug
+```
+
+## Build & Test
 
 ```sh
 cargo build --release
+cargo test
+cargo clippy -- -D warnings
+cargo fmt --check
 ```
 
-## Usage
-
-```sh
-# Generate backend config from YAML
-netplan generate
-
-# Apply configuration
-netplan apply
-
-# Try configuration (auto-reverts if not confirmed)
-netplan try
-
-# Show current config
-netplan get
-```
-
-## Component Contract
-
-See `COMPONENT.toml` for the machine-readable contract (`provides`,
-`depends_on`, maturity). See `AGENTS.md` for agent/contributor rules.
+Part of the SigmaOS multi-repository component ecosystem.
 
 ## See Also
 
-- [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet connector and registry
+- [SigmaOS-network](https://github.com/AaryanSinghChauhan09/SigmaOS-network) — runtime network manager
 - [SigmaOS-network-config](https://github.com/AaryanSinghChauhan09/SigmaOS-network-config) — network configuration
+- [SigmaOS-network-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-network-manager) — NetworkManager integration
+- [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) — Debian live image + installer
