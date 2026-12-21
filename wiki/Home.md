@@ -4,7 +4,7 @@ Declarative network configuration for SigmaOS — YAML netplan-compatible networ
 
 ## Overview
 
-`SigmaOS-netplan` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-netplan` — Declarative network configuration for SigmaOS — YAML netplan-compatible network setup. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
