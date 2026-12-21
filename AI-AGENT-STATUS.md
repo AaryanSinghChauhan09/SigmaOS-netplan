@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-netplan
 - **Description:** Declarative network configuration for SigmaOS — YAML netplan-compatible network setup
-- **Implementation:** Rust crate — 2 source file(s), ~1299 LOC
+- **Implementation:** Rust — 3 source file(s), ~1346 LOC + 1 shell script(s), ~9 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 1
 - **Last commit:** docs(readme): document config model, renderers, and real CLI (2026-12-20)
