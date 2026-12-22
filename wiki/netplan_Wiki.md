@@ -6,7 +6,7 @@ Declarative network configuration for SigmaOS — YAML netplan-compatible networ
 
 SigmaOS-netplan is a SigmaOS component. **Language:** rust · **Tier:** 2 · **Stability:** beta
 
-**Provides:** `netplan` `sigmaos-netplan`
+**Provides:** `netplan`, `sigmaos-netplan`
 
 **Depends on:** (none)
 
