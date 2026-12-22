@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  netplan  sigmaos-netplan
+- Provides:  `netplan`, `sigmaos-netplan`
 - Depends on:  
 - Interconnect hook: `tools-sigmaos.sh`
 
