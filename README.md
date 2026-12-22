@@ -6,7 +6,7 @@ configs, and applies atomically.
 
 - **Category:** System
 - **Language:** Rust
-- **Provides:** `netplan`
+- **Provides:** `netplan`, `sigmaos-netplan`
 
 ## Model
 
