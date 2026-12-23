@@ -4,6 +4,7 @@ tier = 2
 stability = "beta"
 language = "rust"
 description = "Declarative network configuration for SigmaOS — YAML netplan-compatible network setup"
+license = "GPL-3.0-or-later"
 upstream = []
 
 [contract]
