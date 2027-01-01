@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: declarative network configuration tool
- declarative network configuration tool
+ SigmaOS component: declarative network configuration tool
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
