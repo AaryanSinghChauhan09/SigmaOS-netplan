@@ -1,0 +1,1 @@
+**SigmaOS-netplan** · [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-netplan) · [Issues](https://github.com/AaryanSinghChauhan09/SigmaOS-netplan/issues) · [SigmaOS Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
