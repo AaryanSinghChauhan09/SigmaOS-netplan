@@ -1,6 +1,7 @@
 ## SigmaOS-netplan
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-netplan — Development Plan
 - [netplan_Wiki](netplan_Wiki.md) — SigmaOS-netplan Component Wiki
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-SigmaOS-netplan — Regression Matrix
 - [SIGMAOS-NETPLAN_Wiki](SIGMAOS-NETPLAN_Wiki.md) — SigmaOS-SigmaOS-netplan Component Wiki
